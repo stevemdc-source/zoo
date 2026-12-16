@@ -41,3 +41,4 @@ jobs:
         with:
           name: zoo-windows-portable
           path: release_win/
+
