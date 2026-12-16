@@ -1,0 +1,43 @@
+name: Build Zoo for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Instalar herramientas en MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MSYS
+          update: true
+          install: >-
+            base-devel
+            gcc
+            autotools
+
+      - name: Compilar zoo.exe
+        run: |
+          ./autogen.sh
+          ./configure
+          make
+
+      - name: Preparar paquete portable
+        run: |
+          mkdir -p release_win
+          cp src/zoo.exe release_win/
+          cp /usr/bin/msys-2.0.dll release_win/
+
+      - name: Subir ejecutable compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: zoo-windows-portable
+          path: release_win/
