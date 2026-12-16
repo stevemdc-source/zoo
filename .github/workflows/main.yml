@@ -27,7 +27,7 @@ jobs:
       - name: Compilar zoo.exe
         run: |
           ./autogen.sh
-          ./configure
+          ./configure CFLAGS="-O2 -std=gnu89 -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
           make
 
       - name: Preparar paquete portable
