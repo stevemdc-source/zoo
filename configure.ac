@@ -30,7 +30,7 @@ AM_CONDITIONAL([ENABLE_UNZOO], [test "x$enable_unzoo" != "xno"])
 
 AC_CANONICAL_HOST
 case $host in
-  *-linux*)
+  *-linux* | *-cygwin* | *-msys*)
     MACHINE=-DLINUX
     SYS=-DSYS_IS_UNIX
     ;;
